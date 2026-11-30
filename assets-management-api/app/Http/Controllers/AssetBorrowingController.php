@@ -149,8 +149,9 @@ class AssetBorrowingController extends Controller
             }
 
             // 3. Update waktu pengembalian transaksi peminjaman ke waktu server sekarang
+            $returnedAt = Carbon::now();
             $borrowing->update([
-                'returned_at' => Carbon::now()
+                'returned_at' => $returnedAt
             ]);
 
             // 4. Kembalikan status operasional entitas aset dengan lockForUpdate
