@@ -91,16 +91,11 @@ const BackupPage: React.FC = () => {
       {/* Header Section */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E6E1D6] pb-5 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
-              Cadangan & Pemulihan Basis Data
-            </h1>
-            <span className="rounded-full bg-[#F4B752] px-2.5 py-0.5 text-xs font-semibold text-slate-900">
-              Snapshot Database
-            </span>
-          </div>
+          <h1 className="text-xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
+            Backup Database
+          </h1>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Pengelolaan snapshot berkala database SQL, pengunduhan arsip lokal, dan pemulihan darurat sistem.
+            Kelola pencadangan database sistem, unduh file SQL, atau pulihkan data saat dibutuhkan.
           </p>
         </div>
 
@@ -108,47 +103,46 @@ const BackupPage: React.FC = () => {
           type="button"
           onClick={handleCreateBackup}
           disabled={actionLoading !== null}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
+          className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
         >
-          <Database size={16} strokeWidth={2.5} />
-          <span>Buat Snapshot Baru</span>
+          <Database size={15} strokeWidth={2.5} />
+          <span>Buat Backup Baru</span>
         </button>
       </div>
 
       {/* Bento Status & Safety Modules */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {/* Module 1: Snapshot Telemetry */}
-        <div className="rounded-2xl border border-[#E6E1D6] bg-white p-5 dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+        <div className="rounded-xl border border-[#E6E1D6] bg-white p-4 dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <HardDrive size={15} className="text-[#1E3A5F] dark:text-[#F4B752]" />
-            <span>Arsip Terindeks</span>
+            <span>Total Cadangan</span>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-mono text-3xl font-extrabold text-[#1E3A5F] dark:text-[#FAF7F2]">{backups.length}</span>
-            <span className="text-xs text-slate-500">berkas snapshot</span>
+          <div className="mt-2.5 flex items-baseline gap-2">
+            <span className="font-mono text-2xl font-bold text-[#1E3A5F] dark:text-[#FAF7F2]">{backups.length}</span>
+            <span className="text-xs text-slate-500">file backup</span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-400">Siap untuk pemulihan darurat kapan saja</p>
+          <p className="mt-1 text-[11px] text-slate-400">Tersedia untuk pemulihan sistem</p>
         </div>
 
         {/* Module 2: Security & Integrity State */}
-        <div className="rounded-2xl border border-[#E6E1D6] bg-white p-5 dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+        <div className="rounded-xl border border-[#E6E1D6] bg-white p-4 dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <ShieldCheck size={15} className="text-emerald-600 dark:text-emerald-400" />
-            <span>Integritas Arsip</span>
+            <span>Status Database</span>
           </div>
-          <div className="mt-3 flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            <span className="text-sm font-bold text-slate-900 dark:text-white">Status Siaga Operasional</span>
+          <div className="mt-2.5">
+            <span className="text-sm font-bold text-slate-800 dark:text-slate-100">Normal & Siaga</span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-400">Dump SQL terenkripsi kompatibel dengan InnoDB</p>
+          <p className="mt-1 text-[11px] text-slate-400">Format snapshot MySQL/InnoDB</p>
         </div>
 
         {/* Module 3: Protocol Warning */}
-        <div className="rounded-2xl border border-amber-300 bg-amber-50/70 p-5 dark:border-amber-900/40 dark:bg-amber-950/20 text-xs text-amber-900 dark:text-amber-200">
+        <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-4 dark:border-amber-900/40 dark:bg-amber-950/20 text-xs text-amber-900 dark:text-amber-200">
           <div className="flex items-start gap-2.5">
-            <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
             <div>
-              <span className="font-bold">Protokol Pemulihan:</span> Tindakan pemulihan akan menimpa seluruh tabel aktif. Unduh snapshot sebelum mengeksekusi restore darurat.
+              <span className="font-semibold">Perhatian Pemulihan:</span> Tindakan restore akan menimpa data yang sedang berjalan. Pastikan unduh backup sebelum melakukan restore.
             </div>
           </div>
         </div>
@@ -158,27 +152,27 @@ const BackupPage: React.FC = () => {
       {errorDetails && <ErrorMessage message={errorDetails.message} traceId={errorDetails.traceId} />}
 
       {/* Backups Table / Bento Card Container */}
-      <div className="overflow-hidden rounded-2xl border border-[#E6E1D6] bg-white dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
-        <div className="flex items-center justify-between border-b border-[#E6E1D6] px-5 py-4 dark:border-slate-800 bg-[#FAF7F2]/40 dark:bg-[#151D2A]/40">
+      <div className="overflow-hidden rounded-xl border border-[#E6E1D6] bg-white dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
+        <div className="flex items-center justify-between border-b border-[#E6E1D6] px-4 py-3 dark:border-slate-800 bg-[#FAF7F2]/40 dark:bg-[#151D2A]/40">
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
-              Daftar Arsip Snapshot Basis Data
+              Daftar File Backup
             </h2>
           </div>
           <div className="flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
             <Clock3 size={13} className="text-[#1E3A5F] dark:text-[#F4B752]" />
-            <span>Total: {backups.length} Arsip</span>
+            <span>Total: {backups.length} File</span>
           </div>
         </div>
 
         {backups.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-16 text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E6E1D6] bg-[#FAF7F2] text-slate-400 dark:border-slate-800 dark:bg-[#111822] dark:text-slate-500">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6E1D6] bg-[#FAF7F2] text-slate-400 dark:border-slate-800 dark:bg-[#111822] dark:text-slate-500">
               <FileArchive size={24} />
             </div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">Belum ada file cadangan</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">Belum ada file backup</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Klik tombol snapshot di atas untuk menghasilkan arsip basis data pertama.
+              Klik tombol buat backup di atas untuk mencadangkan database.
             </p>
           </div>
         ) : (
@@ -186,7 +180,7 @@ const BackupPage: React.FC = () => {
             {/* Mobile Stacked Bento Cards */}
             <div className="space-y-3 p-4 md:hidden">
               {backups.map((b) => (
-                <div key={b.filename} className="rounded-xl border border-[#E6E1D6] bg-white p-4 dark:border-slate-800 dark:bg-[#151D2A] shadow-2xs space-y-3">
+                <div key={b.filename} className="rounded-lg border border-[#E6E1D6] bg-white p-3.5 dark:border-slate-800 dark:bg-[#151D2A] shadow-2xs space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-mono text-xs font-bold break-all text-slate-900 dark:text-white">
                       {b.filename}
@@ -210,19 +204,19 @@ const BackupPage: React.FC = () => {
                         type="button"
                         onClick={() => handleDownload(b.filename)}
                         disabled={actionLoading !== null}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200"
                       >
-                        <Download size={14} className="text-[#1E3A5F] dark:text-[#F4B752]" />
+                        <Download size={13} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                         Unduh
                       </button>
                       <button
                         type="button"
                         onClick={() => setRestoreTarget(b.filename)}
                         disabled={actionLoading !== null}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800 shadow-2xs hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 shadow-2xs hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
                       >
-                        <RotateCcw size={14} className="text-rose-600 dark:text-rose-400" />
-                        Restore
+                        <RotateCcw size={13} className="text-rose-600 dark:text-rose-400" />
+                        Pulihkan
                       </button>
                     </div>
                   </div>
@@ -235,22 +229,22 @@ const BackupPage: React.FC = () => {
               <table className="min-w-full text-left text-xs">
                 <thead className="bg-[#F4F0EA] text-[#2B4C6F] border-b border-[#E6E1D6] text-[11px] font-semibold uppercase tracking-wider dark:bg-[#151D2A] dark:text-[#FAF7F2] dark:border-b dark:border-slate-800">
                   <tr>
-                    <th className="px-5 py-3 font-semibold uppercase tracking-wider text-[11px]">Nama Berkas Arsip</th>
-                    <th className="px-5 py-3 font-semibold uppercase tracking-wider text-[11px]">Ukuran File</th>
-                    <th className="px-5 py-3 font-semibold uppercase tracking-wider text-[11px]">Waktu Pembuatan</th>
-                    <th className="px-5 py-3 text-right font-semibold uppercase tracking-wider text-[11px]">Tindakan</th>
+                    <th className="px-4 py-3 font-semibold uppercase tracking-wider text-[11px]">Nama Berkas</th>
+                    <th className="px-4 py-3 font-semibold uppercase tracking-wider text-[11px]">Ukuran File</th>
+                    <th className="px-4 py-3 font-semibold uppercase tracking-wider text-[11px]">Waktu Pembuatan</th>
+                    <th className="px-4 py-3 text-right font-semibold uppercase tracking-wider text-[11px]">Aksi</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EFECE6] dark:divide-slate-800/80">
                   {backups.map((b) => (
                     <tr key={b.filename} className="transition-colors hover:bg-[#FAF7F2]/80 dark:hover:bg-slate-800/40">
-                      <td className="px-5 py-3.5 font-mono font-medium text-slate-900 dark:text-white">
+                      <td className="px-4 py-3 font-mono font-medium text-slate-900 dark:text-white">
                         {b.filename}
                       </td>
-                      <td className="px-5 py-3.5 font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">
                         {b.size_human}
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-3 font-mono text-slate-500 dark:text-slate-400">
                         {new Date(b.created_at).toLocaleString('id-ID', {
                           day: '2-digit',
                           month: 'short',
@@ -259,13 +253,13 @@ const BackupPage: React.FC = () => {
                           minute: '2-digit'
                         })}
                       </td>
-                      <td className="px-5 py-3.5 text-right">
+                      <td className="px-4 py-3 text-right">
                         <div className="inline-flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => handleDownload(b.filename)}
                             disabled={actionLoading !== null}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1D6] bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#E6E1D6] bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800"
                           >
                             <Download size={12} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                             Unduh
@@ -274,7 +268,7 @@ const BackupPage: React.FC = () => {
                             type="button"
                             onClick={() => setRestoreTarget(b.filename)}
                             disabled={actionLoading !== null}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 shadow-2xs transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/40"
+                            className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 shadow-2xs transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/40"
                           >
                             <RotateCcw size={12} className="text-rose-600 dark:text-rose-400" />
                             Pulihkan
@@ -294,7 +288,7 @@ const BackupPage: React.FC = () => {
       <ConfirmDialog
         isOpen={restoreTarget !== null}
         title="Konfirmasi Pemulihan Database"
-        message={`PERINGATAN OPERASI KRITIS:\n\nApakah Anda yakin ingin memulihkan (Restore) database menggunakan arsip "${restoreTarget}"?\n\nSeluruh data transaksi dan entri sistem aktif saat ini akan ditimpa dengan snapshot dari berkas ini. Tindakan ini tidak dapat dibatalkan.`}
+        message={`Apakah Anda yakin ingin memulihkan (restore) database menggunakan file "${restoreTarget}"?\n\nPerhatian: Data yang ada saat ini akan digantikan dengan data dari file cadangan ini. Proses ini tidak dapat dibatalkan.`}
         confirmLabel="Ya, Pulihkan Sekarang"
         cancelLabel="Batal"
         variant="danger"

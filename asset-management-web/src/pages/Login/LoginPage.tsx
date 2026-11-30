@@ -68,17 +68,14 @@ const LoginPage: React.FC = () => {
             <span className="text-xs font-semibold tracking-wider uppercase text-slate-200">
               Asset Management System
             </span>
-            <span className="rounded-full bg-[#F4B752] px-2.5 py-0.5 text-[10px] font-bold text-slate-900 shadow-2xs">
-              Enterprise
-            </span>
           </div>
 
           <div className="mt-20 max-w-md space-y-4">
             <h1 className="text-3xl font-bold tracking-tight text-white xl:text-4xl">
-              Tata Kelola Inventaris & Aset Fisik Terpadu
+              Sistem Manajemen Inventaris & Aset
             </h1>
             <p className="text-xs leading-relaxed text-slate-300">
-              Platform enterprise untuk pengawasan siklus hidup aset, valuasi depresiasi finansial, sirkulasi peminjaman, serta integritas audit forensik.
+              Aplikasi terpadu untuk pendataan inventaris kantor, pelacakan peminjaman barang, perhitungan depresiasi nilai buku, serta pemeliharaan data aset.
             </p>
           </div>
         </div>
@@ -88,28 +85,26 @@ const LoginPage: React.FC = () => {
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
                 <ShieldCheck size={14} className="text-emerald-400" />
-                <span>RBAC Terkendali</span>
+                <span>Hak Akses</span>
               </div>
-              <p className="text-[11px] text-slate-300">Otoritas berlapis granular</p>
+              <p className="text-[11px] text-slate-300">Role admin & operator</p>
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
                 <History size={14} className="text-slate-300" />
-                <span>Audit Forensik</span>
+                <span>Log Aktivitas</span>
               </div>
-              <p className="text-[11px] text-slate-300">Pelacakan log real-time</p>
+              <p className="text-[11px] text-slate-300">Riwayat perubahan data</p>
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
                 <Database size={14} className="text-slate-300" />
-                <span>Data Snapshot</span>
+                <span>Backup Data</span>
               </div>
-              <p className="text-[11px] text-slate-300">Pencadangan terpusat</p>
+              <p className="text-[11px] text-slate-300">Cadangan basis data SQL</p>
             </div>
           </div>
-          <div className="pt-4 text-[11px] text-slate-400">
-            &copy; {new Date().getFullYear()} Corporate Asset Registry. Hak cipta dilindungi.
-          </div>
+          
         </div>
       </div>
 
@@ -125,24 +120,21 @@ const LoginPage: React.FC = () => {
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
                 Asset Management
               </span>
-              <span className="rounded-full bg-[#F4B752] px-2 py-0.5 text-[9px] font-bold text-slate-900">
-                Enterprise
-              </span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E6E1D6] bg-white p-6 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-[#1A2433]">
+          <div className="rounded-xl border border-[#E6E1D6] bg-white p-6 sm:p-7 shadow-xs dark:border-slate-800 dark:bg-[#1A2433]">
             <div className="mb-6">
               <h2 className="text-xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
-                Otentikasi Akun
+                Masuk ke Akun
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Masukkan kredensial resmi Anda untuk mengakses panel kerja.
+                Masukkan email dan kata sandi Anda untuk mengakses sistem.
               </p>
             </div>
 
             {error && (
-              <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
+              <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
                 {error}
               </div>
             )}
@@ -162,8 +154,8 @@ const LoginPage: React.FC = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     autoComplete="email"
-                    placeholder="operator@perusahaan.com"
-                    className="w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 py-2.5 pl-9 pr-3 text-xs text-slate-900 outline-none transition focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400"
+                    placeholder="nama@kantor.com"
+                    className="w-full rounded-lg border border-[#E6E1D6] bg-[#FAF7F2]/60 py-2.5 pl-9 pr-3 text-xs text-slate-900 outline-none transition focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400"
                   />
                 </div>
               </div>
@@ -183,7 +175,7 @@ const LoginPage: React.FC = () => {
                     required
                     autoComplete="current-password"
                     placeholder="Masukkan kata sandi..."
-                    className="w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 py-2.5 pl-9 pr-10 text-xs text-slate-900 outline-none transition focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400"
+                    className="w-full rounded-lg border border-[#E6E1D6] bg-[#FAF7F2]/60 py-2.5 pl-9 pr-10 text-xs text-slate-900 outline-none transition focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400"
                   />
                   <button
                     type="button"
@@ -201,16 +193,16 @@ const LoginPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-sm transition hover:bg-[#162D4A] active:scale-98 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                  className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-sm transition hover:bg-[#162D4A] active:scale-98 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? (
                     <>
                       <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                      <span>Mengautentikasi...</span>
+                      <span>Memproses...</span>
                     </>
                   ) : (
                     <>
-                      <span>Masuk ke Konsol</span>
+                      <span>Masuk</span>
                       <ArrowRight size={14} />
                     </>
                   )}
@@ -219,7 +211,7 @@ const LoginPage: React.FC = () => {
             </form>
 
             <div className="mt-6 border-t border-[#E6E1D6] pt-4 text-center text-[11px] text-slate-400 dark:border-slate-800 dark:text-slate-500">
-              Akses dibatasi hanya untuk personil yang terotorisasi.
+              Akses terbatas hanya untuk akun yang terdaftar.
             </div>
           </div>
         </div>

@@ -1,9 +1,6 @@
 name: assets-management
 
 services:
-  # =========================================================
-  # FRONTEND (React + Vite) -> http://localhost:2000
-  # =========================================================
   frontend:
     build:
       context: ./asset-management-web
@@ -22,9 +19,6 @@ services:
       - asset-network
     restart: unless-stopped
 
-  # =========================================================
-  # BACKEND Nginx (Laravel API) -> http://localhost:2020
-  # =========================================================
   nginx:
     image: nginx:alpine
     container_name: asset-nginx

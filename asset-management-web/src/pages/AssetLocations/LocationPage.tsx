@@ -142,18 +142,13 @@ const LocationPage: React.FC = () => {
     <div className="space-y-6 font-sans text-slate-800 dark:text-slate-100">
       
       {/* Header Section */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E6E1D6] pb-5 dark:border-slate-800">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#E6E1D6] pb-4 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
-              Lokasi & Fasilitas Penempatan
-            </h1>
-            <span className="rounded-full bg-[#F4B752] px-2.5 py-0.5 text-xs font-semibold text-slate-900">
-              Fasilitas Fisik
-            </span>
-          </div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
+            Lokasi Aset
+          </h1>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Daftar lokasi gedung, lantai, dan ruangan penyimpanan untuk memetakan penempatan fisik seluruh aset perusahaan.
+            Daftar gedung, lantai, dan ruangan penyimpanan aset kantor.
           </p>
         </div>
 
@@ -161,7 +156,7 @@ const LocationPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsCreateModalOpen(true)}
-          className="min-h-[44px] sm:min-h-[40px] inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
+          className="min-h-[40px] inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
         >
           <Plus size={16} strokeWidth={2.5} />
           <span>Tambah Lokasi</span>
@@ -170,7 +165,7 @@ const LocationPage: React.FC = () => {
 
       {message && (
         <div
-          className={`flex items-start gap-2.5 rounded-2xl border p-3.5 text-xs ${
+          className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-xs ${
             message.isError
               ? 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300'
               : 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300'
@@ -183,15 +178,15 @@ const LocationPage: React.FC = () => {
         </div>
       )}
 
-      {/* Locations Bento Module Container */}
-      <div className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D6] bg-white shadow-xs dark:border-slate-800 dark:bg-[#1A2433]">
+      {/* Locations Module Container */}
+      <div className="flex flex-col overflow-hidden rounded-xl border border-[#E6E1D6] bg-white shadow-xs dark:border-slate-800 dark:bg-[#1A2433]">
         
         {/* Filter & Search Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6E1D6] p-4 dark:border-slate-800 bg-[#FAF7F2]/40 dark:bg-[#151D2A]/40">
           <div className="flex items-center gap-2.5">
             <Building2 size={16} className="text-[#1E3A5F] dark:text-[#F4B752]" />
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
-              Daftar Lokasi Aktif
+              Daftar Lokasi
             </h2>
             <span className="rounded-md border border-[#E6E1D6] bg-[#FAF7F2] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300">
               {filteredLocations.length} Lokasi
@@ -207,7 +202,7 @@ const LocationPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama atau kode lokasi..."
-              className="w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 py-1.5 pl-9 pr-3 text-xs text-slate-800 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full rounded-lg border border-[#E6E1D6] bg-[#FAF7F2]/60 py-1.5 pl-9 pr-3 text-xs text-slate-800 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
         </div>
@@ -276,7 +271,7 @@ const LocationPage: React.FC = () => {
                               type="button"
                               onClick={() => handleOpenEdit(loc)}
                               title="Edit Lokasi"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E1D6] bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
                             >
                               <Pencil size={13} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                               <span>Edit</span>
@@ -285,7 +280,7 @@ const LocationPage: React.FC = () => {
                               type="button"
                               onClick={() => handleInitiateDelete(loc)}
                               title="Hapus Lokasi"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 shadow-2xs transition hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/40 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 shadow-2xs transition hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/40 cursor-pointer"
                             >
                               <Trash2 size={13} className="text-rose-600 dark:text-rose-400" />
                               <span>Hapus</span>
@@ -303,7 +298,7 @@ const LocationPage: React.FC = () => {
                 {filteredLocations.map((loc) => (
                   <div 
                     key={loc.id}
-                    className="rounded-2xl border border-[#E6E1D6] bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#151D2A]"
+                    className="rounded-xl border border-[#E6E1D6] bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#151D2A]"
                   >
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div>
@@ -337,7 +332,7 @@ const LocationPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleOpenEdit(loc)}
-                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 rounded-xl border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200"
+                          className="min-h-[38px] inline-flex items-center justify-center gap-1 rounded-lg border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200"
                         >
                           <Pencil size={13} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                           <span>Edit</span>
@@ -345,7 +340,7 @@ const LocationPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleInitiateDelete(loc)}
-                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
+                          className="min-h-[38px] inline-flex items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
                         >
                           <Trash2 size={13} className="text-rose-600 dark:text-rose-400" />
                           <span>Hapus</span>
@@ -364,8 +359,8 @@ const LocationPage: React.FC = () => {
       <Modal
         open={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
-        title="Registrasi Lokasi / Fasilitas"
-        description="Daftarkan kode dan nama ruangan atau gedung penempatan aset fisik."
+        title="Tambah Lokasi"
+        description="Masukkan kode, nama ruangan, dan rincian lokasi aset baru."
         maxWidthClassName="max-w-lg"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -379,7 +374,7 @@ const LocationPage: React.FC = () => {
               onChange={(e) => setCode(e.target.value)}
               required
               placeholder="Contoh: L1-SRV-01, GD-B-R204..."
-              className="w-full rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752] font-mono"
+              className="w-full rounded-lg border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752] font-mono"
             />
           </div>
           <div>
@@ -392,7 +387,7 @@ const LocationPage: React.FC = () => {
               onChange={(e) => setName(e.target.value)}
               required
               placeholder="Contoh: Ruang Server Utama Lantai 1..."
-              className="w-full rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full rounded-lg border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
           <div>
@@ -404,21 +399,21 @@ const LocationPage: React.FC = () => {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Keterangan akses keamanan, nomor gedung, atau penanggung jawab..."
               rows={3}
-              className="w-full resize-none rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full resize-none rounded-lg border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
           <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E6E1D6] dark:border-slate-800">
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="min-h-[38px] rounded-xl border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+              className="min-h-[38px] rounded-lg border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={submitLoading}
-              className="min-h-[38px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f] cursor-pointer"
+              className="min-h-[38px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f] cursor-pointer"
             >
               {submitLoading ? 'Menyimpan...' : <><CheckCircle2 size={14} /> Simpan Lokasi</>}
             </button>
@@ -430,8 +425,8 @@ const LocationPage: React.FC = () => {
       <Modal
         open={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
-        title="Ubah Lokasi Penempatan"
-        description="Perbarui informasi kode, nama, dan deskripsi fasilitas fisik terpilih."
+        title="Ubah Lokasi"
+        description="Perbarui informasi kode, nama, dan deskripsi lokasi."
         maxWidthClassName="max-w-lg"
       >
         <form onSubmit={handleUpdate} className="space-y-4">
@@ -444,7 +439,7 @@ const LocationPage: React.FC = () => {
               value={editCode}
               onChange={(e) => setEditCode(e.target.value)}
               required
-              className="w-full rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752] font-mono"
+              className="w-full rounded-lg border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752] font-mono"
             />
           </div>
           <div>
@@ -456,7 +451,7 @@ const LocationPage: React.FC = () => {
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
               required
-              className="w-full rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full rounded-lg border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
           <div>
@@ -467,21 +462,21 @@ const LocationPage: React.FC = () => {
               value={editDescription}
               onChange={(e) => setEditDescription(e.target.value)}
               rows={3}
-              className="w-full resize-none rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full resize-none rounded-lg border border-[#E6E1D6] bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
           <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E6E1D6] dark:border-slate-800">
             <button
               type="button"
               onClick={() => setIsEditModalOpen(false)}
-              className="min-h-[38px] rounded-xl border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+              className="min-h-[38px] rounded-lg border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={submitLoading}
-              className="min-h-[38px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f] cursor-pointer"
+              className="min-h-[38px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f] cursor-pointer"
             >
               {submitLoading ? 'Menyimpan...' : <><CheckCircle2 size={14} /> Perbarui Lokasi</>}
             </button>

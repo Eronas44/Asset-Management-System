@@ -6,7 +6,7 @@ Dibangun dengan pendekatan desain **Warm Editorial & Tactile SaaS** yang elegan,
 
 ---
 
-## 🏛️ Arsitektur Sistem Terpisah (Decoupled Architecture)
+## Arsitektur Sistem (Decoupled Architecture)
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -33,18 +33,18 @@ Dibangun dengan pendekatan desain **Warm Editorial & Tactile SaaS** yang elegan,
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 ### Frontend (`asset-management-web`)
 * **Framework:** React 19 + TypeScript (Strict Type Safety)
 * **Build Tool:** Vite 8 (dengan *chunk code-splitting* dinamis)
 * **Styling & Design System:** Tailwind CSS v4, Lucide Icons, Custom Editorial Typography
 * **State & Data Management:** React Context API (`AuthContext`, `ThemeContext`, `ToastContext`), Axios dengan interceptor token dan global error handler
-* **Fitur Canggih:**
+* **Fitur Utama:**
   - *On-Demand Lazy Loading*: Modul berat (`jspdf`, `html2canvas`, `html5-qrcode`) dimuat secara asinkron hanya saat fitur dijalankan.
-  - *Digital Passport Aset*: Kartu identitas unit dengan visualisasi QR, progres depresiasi usia ekonomis, dan riwayat sirkulasi.
+  - *Kartu Informasi Aset*: Kartu identitas unit dengan kode QR, progres depresiasi usia ekonomis, dan riwayat peminjaman.
   - *Live QR Camera Scanner*: Pemindaian kamera real-time dengan parser URL fleksibel dan pembersihan track kamera otomatis.
-  - *Vector PDF Stiker A4*: Kompilasi stiker label QR presisi siap cetak (pilihan tata letak 2 kolom / 3 kolom).
+  - *PDF Label QR A4*: Kompilasi label stiker QR siap cetak (pilihan tata letak 2 kolom / 3 kolom).
 
 ### Backend API (`assets-management-api`)
 * **Framework:** Laravel 11.x (PHP 8.2+)
@@ -56,24 +56,24 @@ Dibangun dengan pendekatan desain **Warm Editorial & Tactile SaaS** yang elegan,
 
 ---
 
-## 🔐 Matriks Peran & Hak Akses (RBAC)
+## Matriks Peran & Hak Akses (RBAC)
 
 | Modul / Fitur | Super Administrator (`superuser`) | Administrator (`admin`) | Staff Operasional (`staff`) |
 |---|:---:|:---:|:---:|
-| **Pusat Kendali Eksekutif (Dashboard)** | ✅ Akses Penuh | ✅ Akses Penuh | ❌ |
-| **Inventaris Aset (Lihat & Filter)** | ✅ Akses Penuh | ✅ Akses Penuh | ✅ |
-| **Inventaris Aset (Tambah, Edit, Hapus)** | ✅ Akses Penuh | ✅ Akses Penuh | ❌ |
-| **Kategori & Lokasi Aset (Master Data)** | ✅ Akses Penuh | ✅ Akses Penuh | ❌ |
-| **Sirkulasi Peminjaman & Pengembalian** | ✅ Akses Penuh | ✅ Akses Penuh | ✅ Akses Penuh |
-| **Cetak Label QR & Stiker A4** | ✅ Akses Penuh | ✅ Akses Penuh | ✅ Akses Penuh |
-| **Jejak Audit Aktivitas (Activity Logs)** | ✅ Akses Penuh | ✅ Akses Penuh | ❌ |
-| **Kelola Pengguna (Users & Roles)** | ✅ Akses Penuh | ❌ | ❌ |
-| **Cadangan & Pemulihan (Backup/Restore)** | ✅ Akses Penuh | ❌ | ❌ |
-| **Verifikasi QR Publik (Digital Passport)** | ✅ Bebas Akses | ✅ Bebas Akses | ✅ Bebas Akses |
+| **Dashboard Inventaris** | Ya | Ya | Tidak |
+| **Inventaris Aset (Lihat & Filter)** | Ya | Ya | Ya |
+| **Inventaris Aset (Tambah, Edit, Hapus)** | Ya | Ya | Tidak |
+| **Kategori & Lokasi Aset (Master Data)** | Ya | Ya | Tidak |
+| **Peminjaman & Pengembalian Aset** | Ya | Ya | Ya |
+| **Cetak Label QR & Stiker A4** | Ya | Ya | Ya |
+| **Log Aktivitas (Activity Logs)** | Ya | Ya | Tidak |
+| **Kelola Pengguna (Users & Roles)** | Ya | Tidak | Tidak |
+| **Backup & Restore Database** | Ya | Tidak | Tidak |
+| **Halaman Informasi Publik QR** | Bebas Akses | Bebas Akses | Bebas Akses |
 
 ---
 
-## 🚀 Panduan Menjalankan Proyek Secara Lokal
+## Panduan Menjalankan Proyek Secara Lokal
 
 ### Metode 1: Menggunakan Docker Compose (Direkomendasikan)
 
@@ -132,7 +132,7 @@ npm run dev
 
 ---
 
-## 🔑 Kredensial Akun Bawaan (Default Seeded Users)
+## Kredensial Akun Bawaan (Default Seeded Users)
 
 Semua akun menggunakan kata sandi bawaan: **`password123`**
 
@@ -144,7 +144,7 @@ Semua akun menggunakan kata sandi bawaan: **`password123`**
 
 ---
 
-## 🧪 Pengujian & Verifikasi Kualitas Kode
+## Pengujian & Verifikasi Kualitas Kode
 
 Frontend dilengkapi dengan unit test dan integration test menggunakan Vitest dan React Testing Library:
 
@@ -159,7 +159,7 @@ npm run build
 
 ---
 
-## 📦 Struktur Folder Utama
+## Struktur Folder Utama
 
 ```
 ├── asset-management-web/          # Aplikasi Frontend SPA (React + TypeScript + Vite)

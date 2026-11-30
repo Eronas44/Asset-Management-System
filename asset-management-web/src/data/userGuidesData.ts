@@ -427,7 +427,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       },
     ],
     keywords: ['tambah aset', 'inventaris', 'cetak qr', 'nomor seri', 'registrasi barang', 'foto aset'],
-    relatedTopicIds: ['admin-asset-lifecycle', 'admin-borrowing-manage', 'qr-scanner-guide'],
+    relatedTopicIds: ['admin-asset-lifecycle', 'asset-valuation-depreciation', 'admin-borrowing-manage', 'qr-scanner-guide'],
   },
   {
     id: 'admin-asset-lifecycle',
@@ -463,7 +463,90 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       },
     ],
     keywords: ['status aset', 'tersedia', 'rusak', 'pemeliharaan', 'maintenance', 'kondisi barang', 'disposed'],
-    relatedTopicIds: ['admin-asset-reg', 'admin-borrowing-manage'],
+    relatedTopicIds: ['admin-asset-reg', 'admin-borrowing-manage', 'asset-valuation-depreciation'],
+  },
+  {
+    id: 'asset-valuation-depreciation',
+    title: 'Panduan Nilai Buku & Rumus Depresiasi Aset',
+    shortDesc: 'Panduan lengkap arti Biaya Perolehan, Nilai Residu, Masa Manfaat, Depresiasi per Tahun, dan Nilai Buku terkini.',
+    category: 'Admin: Master Data & Aset',
+    targetRole: 'all',
+    iconName: 'Calculator',
+    badge: 'Finansial & Valuasi',
+    workflow: {
+      title: 'Alur Perhitungan Nilai Buku Otomatis (Metode Garis Lurus)',
+      nodes: [
+        'Input Biaya Perolehan, Residu, & Masa Manfaat',
+        'Hitung Nilai yang Disusutkan (Biaya - Residu)',
+        'Alokasi Beban Depresiasi Tahunan & Bulanan',
+        'Akumulasi Depresiasi Berdasarkan Usia Pemakaian',
+        'Nilai Buku Terkini Terkunci Minimal Sebesar Nilai Residu'
+      ],
+    },
+    summary: 'Sistem menggunakan Metode Garis Lurus (Straight-Line Depreciation) untuk menghitung penyusutan nilai aset secara adil, proporsional, dan transparan dari tanggal perolehan hingga akhir masa manfaat.',
+    steps: [
+      {
+        step: 1,
+        title: 'Biaya Perolehan (Harga Beli Awal)',
+        description: 'Total seluruh biaya kas atau setara kas yang dikeluarkan untuk memperoleh aset hingga siap digunakan (harga beli barang ditambah ongkos kirim/instalasi jika ada).',
+        detail: 'Sumber data dari faktur/kuitansi resmi vendor saat pengadaan aset. Berfungsi sebagai nilai dasar awal aset di neraca perusahaan.',
+        badge: 'Input Awal'
+      },
+      {
+        step: 2,
+        title: 'Nilai Residu (Estimasi Nilai Sisa Akhir)',
+        description: 'Perkiraan nilai uang atau harga jual kembali aset setelah masa manfaat ekonomisnya habis (misal: dijual sebagai barang bekas/rongsok).',
+        detail: 'Jika aset diperkirakan rusak total dan tidak memiliki nilai jual lagi saat afkir, isi dengan Rp 0. Nilai buku aset tidak akan pernah menyusut di bawah nilai residu ini.',
+        badge: 'Batas Bawah'
+      },
+      {
+        step: 3,
+        title: 'Masa Manfaat (Umur Ekonomis Aset)',
+        description: 'Rentang waktu (dalam satuan tahun) di mana aset diperkirakan masih produktif, efisien, dan layak dipakai untuk operasional kantor.',
+        detail: 'Contoh umum: Laptop/Komputer (3 - 5 tahun), Kendaraan Operasional (5 - 8 tahun), Furnitur/Meja Kursi (5 - 10 tahun). Angka ini menjadi pembagi dalam perhitungan depresiasi tahunan.',
+        badge: 'Jangka Waktu'
+      },
+      {
+        step: 4,
+        title: 'Rumus Depresiasi / Tahun & Depresiasi / Bulan',
+        description: 'Beban penurunan nilai aset yang dialokasikan setiap tahun dan per bulan secara merata selama masa manfaatnya.',
+        detail: 'Rumus Tahunan: (Biaya Perolehan - Nilai Residu) ÷ Masa Manfaat (Tahun). Rumus Bulanan: Depresiasi Tahunan ÷ 12 bulan.',
+        badge: 'Beban Berjalan'
+      },
+      {
+        step: 5,
+        title: 'Rumus Nilai Buku Fiskal Saat Ini',
+        description: 'Nilai bersih aset yang tercatat pada sistem saat ini setelah dikurangi akumulasi penyusutan sejak tanggal perolehan aset.',
+        detail: 'Rumus: Biaya Perolehan - (Depresiasi per Bulan × Jumlah Bulan Berjalan). Jika masa manfaat telah terlampaui, nilai buku akan terkunci otomatis setara dengan Nilai Residu.',
+        badge: 'Nilai Bersih'
+      },
+      {
+        step: 6,
+        title: 'Contoh Studi Kasus Simulasi Perhitungan',
+        description: 'Misalkan dibeli Laptop seharga Rp 12.000.000 pada 1 Januari 2024, Nilai Residu Rp 2.000.000, Masa Manfaat 4 Tahun (48 Bulan).',
+        detail: '1) Nilai yang disusutkan = Rp 12.000.000 - Rp 2.000.000 = Rp 10.000.000. 2) Depresiasi per tahun = Rp 10.000.000 ÷ 4 = Rp 2.500.000/thn (Rp 208.333/bln). 3) Setelah 1 tahun berjalan, Nilai Buku = Rp 12.000.000 - Rp 2.500.000 = Rp 9.500.000. 4) Setelah 4 tahun penuh, Nilai Buku terkunci di Rp 2.000.000.',
+        badge: 'Simulasi Riil'
+      }
+    ],
+    callouts: [
+      {
+        type: 'info',
+        title: 'Metode Akuntansi Garis Lurus',
+        message: 'Metode ini menghasilkan beban penyusutan yang tetap dan stabil setiap bulan selama kondisi aset masih berada dalam rentang masa manfaatnya.',
+      },
+      {
+        type: 'tip',
+        title: 'Transparansi pada Halaman Detail Aset',
+        message: 'Anda dapat melihat rincian rumus perhitungan ini langsung pada tab "Nilai Depresiasi" di halaman detail setiap aset fisik.',
+      },
+      {
+        type: 'warning',
+        title: 'Proteksi Nilai Buku',
+        message: 'Sistem memastikan nilai buku aset tidak akan pernah bernilai minus atau berada di bawah Nilai Residu yang telah ditetapkan.',
+      }
+    ],
+    keywords: ['biaya perolehan', 'nilai buku', 'depresiasi', 'penyusutan', 'nilai residu', 'masa manfaat', 'garis lurus', 'fiskal', 'rumus', 'harga beli'],
+    relatedTopicIds: ['admin-asset-reg', 'admin-asset-lifecycle', 'user-browse-assets'],
   },
   {
     id: 'admin-borrowing-manage',

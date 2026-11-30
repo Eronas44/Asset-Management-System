@@ -150,15 +150,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         {/* Left Side: Brand Logo & Title */}
         <div className="flex items-center gap-3">
           <Link to="/dashboard" className="flex items-center gap-2.5 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#FAF7F2] font-bold text-sm shadow-xs transition-transform group-hover:scale-105">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A5F] text-[#FAF7F2] font-bold text-sm shadow-xs transition-transform group-hover:scale-105">
               AM
             </div>
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
                 Asset Management System
-              </span>
-              <span className="hidden sm:inline-flex bg-[#F4B752] text-[#1E293B] text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                Perusahaan
               </span>
             </div>
           </Link>
@@ -200,11 +197,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
           <div className="relative">
             <button
               onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
-              className="min-h-[44px] flex items-center gap-2.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs transition-all hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#1A2433] dark:hover:bg-slate-800 cursor-pointer"
+              className="min-h-[44px] flex items-center gap-2.5 rounded-lg border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs transition-all hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#1A2433] dark:hover:bg-slate-800 cursor-pointer"
               aria-expanded={isProfileMenuOpen}
               aria-label="Menu Pengguna"
             >
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F] font-mono text-xs font-bold text-[#FAF7F2]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#1E3A5F] font-mono text-xs font-bold text-[#FAF7F2]">
                 {userInitial}
               </div>
               <div className="hidden sm:block text-left">
@@ -224,9 +221,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   className="fixed inset-0 z-40" 
                   onClick={() => setIsProfileMenuOpen(false)} 
                 />
-                <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E6E1D6] bg-white p-4 shadow-xl z-50 dark:border-slate-700 dark:bg-[#1A2433] animate-in fade-in zoom-in-95 duration-150">
+                <div className="absolute right-0 mt-2 w-64 rounded-xl border border-[#E6E1D6] bg-white p-4 shadow-xl z-50 dark:border-slate-700 dark:bg-[#1A2433] animate-in fade-in zoom-in-95 duration-150">
                   <div className="flex items-center gap-3 border-b border-[#E6E1D6] pb-3 dark:border-slate-800">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] font-mono text-sm font-bold text-[#FAF7F2]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F] font-mono text-sm font-bold text-[#FAF7F2]">
                       {userInitial}
                     </div>
                     <div className="overflow-hidden">
@@ -259,7 +256,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   <div className="border-t border-[#E6E1D6] pt-2 dark:border-slate-800">
                     <button
                       onClick={handleLogout}
-                      className="flex w-full min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-rose-50 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/50"
+                      className="flex w-full min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-rose-50 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/50"
                     >
                       <LogOut size={15} />
                       <span>Keluar Sesi</span>
@@ -272,10 +269,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </div>
       </header>
 
-      {/* =========================================================================
-          MAIN PAGE CONTENT AREA
-      ========================================================================= */}
-      <main className="min-h-[calc(100vh-3.5rem)] max-lg:landscape:min-h-[calc(100vh-3rem)] overflow-x-hidden p-4 sm:p-6 lg:p-8 pb-32 sm:pb-36 max-lg:landscape:pl-20 max-lg:landscape:pb-8">
+      {/* Main Page Content */}
+      <main className="min-h-[calc(100vh-3.5rem)] max-lg:landscape:min-h-[calc(100vh-3rem)] overflow-x-hidden p-4 sm:p-5 lg:p-6 pb-32 sm:pb-36 max-lg:landscape:pl-20 max-lg:landscape:pb-8">
         <div className="mx-auto max-w-7xl">
           {children}
         </div>
@@ -422,17 +417,17 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         <div className="fixed inset-0 z-50 lg:hidden landscape:hidden">
           <div 
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
-            onClick={() => setIsMobileSheetOpen(false)}
+            onClick={() => setIsMobileSheetOpen(false)} 
           />
 
-          <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-3xl border-t border-[#E6E1D6] bg-white p-5 pb-8 shadow-2xl dark:border-slate-800 dark:bg-[#1A2433] max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-200">
+          <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-xl border-t border-[#E6E1D6] bg-white p-5 pb-8 shadow-2xl dark:border-slate-800 dark:bg-[#1A2433] max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-200">
             <div className="mx-auto h-1.5 w-12 rounded-full bg-slate-300 dark:bg-slate-700 mb-5" />
 
             <div className="flex items-center justify-between pb-3 border-b border-[#E6E1D6] dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <ShieldCheck size={18} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                 <h3 className="text-sm font-bold text-[#2B4C6F] dark:text-white">
-                  Navigasi Menu Lengkap
+                  Navigasi Menu
                 </h3>
               </div>
               <button 
@@ -452,7 +447,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                     key={item.path}
                     to={item.path}
                     onClick={() => setIsMobileSheetOpen(false)}
-                    className={`min-h-[48px] flex items-center gap-3 p-3 rounded-xl border transition-all ${
+                    className={`min-h-[48px] flex items-center gap-3 p-3 rounded-lg border transition-all ${
                       isActive
                         ? 'border-[#1E3A5F] bg-[#1E3A5F] text-white shadow-xs font-semibold dark:border-[#F4B752] dark:bg-[#F4B752] dark:text-slate-900'
                         : 'border-[#E6E1D6] bg-[#FAF7F2] hover:bg-white dark:border-slate-800 dark:bg-[#111822] dark:hover:bg-slate-800'
@@ -472,7 +467,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
             <div className="mt-2 border-t border-[#E6E1D6] pt-4 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E3A5F] font-mono text-xs font-bold text-[#FAF7F2]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A5F] font-mono text-xs font-bold text-[#FAF7F2]">
                   {userInitial}
                 </div>
                 <div>
@@ -483,7 +478,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
               <button
                 onClick={handleLogout}
-                className="min-h-[44px] min-w-[44px] inline-flex items-center gap-2 rounded-xl bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center gap-2 rounded-lg bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300"
               >
                 <LogOut size={16} />
                 <span>Keluar</span>
@@ -493,12 +488,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </div>
       )}
 
-      {/* =========================================================================
-          4. MOBILE LANDSCAPE VERTICAL ICON RAIL (max-lg:landscape)
-          - Solid Estate Navy (#1E3A5F) vertical rail
-      ========================================================================= */}
+      {/* Mobile Landscape Rail */}
       <aside 
-        className="fixed left-3 top-1/2 -translate-y-1/2 z-40 hidden max-lg:landscape:flex flex-col items-center w-14 py-3 rounded-2xl border border-[#2B4C6F]/50 bg-[#1E3A5F] text-[#FAF7F2] shadow-xl gap-2 max-h-[92vh] overflow-y-auto"
+        className="fixed left-3 top-1/2 -translate-y-1/2 z-40 hidden max-lg:landscape:flex flex-col items-center w-14 py-3 rounded-xl border border-[#2B4C6F]/50 bg-[#1E3A5F] text-[#FAF7F2] shadow-xl gap-2 max-h-[92vh] overflow-y-auto"
         aria-label="Navigasi Lanskap"
       >
         {filteredNavItems.map((item) => {
@@ -507,7 +499,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
             <Link
               key={item.path}
               to={item.path}
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl p-2 transition-all ${
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg p-2 transition-all ${
                 isActive
                   ? 'bg-white/20 text-[#F4B752] font-semibold'
                   : 'text-[#FAF7F2]/75 hover:text-white hover:bg-white/10'
@@ -521,7 +513,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
         <button
           onClick={() => setIsQrScannerOpen(true)}
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl p-2 text-[#F4B752] hover:bg-white/10 cursor-pointer"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg p-2 text-[#F4B752] hover:bg-white/10 cursor-pointer"
           title="Pindai QR"
           aria-label="Pindai QR"
         >
@@ -529,9 +521,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </button>
       </aside>
 
-      {/* =========================================================================
-          5. COMMAND SEARCH PALETTE MODAL (Ctrl+K)
-      ========================================================================= */}
+      {/* Search Palette (Ctrl+K) */}
       {isSearchPaletteOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 animate-in fade-in duration-150">
           <div 
@@ -539,7 +529,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
             onClick={() => setIsSearchPaletteOpen(false)}
           />
 
-          <div className="relative w-full max-w-lg rounded-2xl border border-[#E6E1D6] bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-[#1A2433] z-10">
+          <div className="relative w-full max-w-lg rounded-xl border border-[#E6E1D6] bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-[#1A2433] z-10">
             <div className="flex items-center gap-2.5 px-3 py-2 border-b border-[#E6E1D6] dark:border-slate-800">
               <Search size={18} className="text-[#1E3A5F] dark:text-[#F4B752]" />
               <input
@@ -571,7 +561,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                       navigate(item.path);
                       setIsSearchPaletteOpen(false);
                     }}
-                    className="w-full flex items-center justify-between p-2.5 rounded-xl text-left hover:bg-[#FAF7F2] dark:hover:bg-[#111822] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors"
+                    className="w-full flex items-center justify-between p-2.5 rounded-lg text-left hover:bg-[#FAF7F2] dark:hover:bg-[#111822] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="text-[#1E3A5F] dark:text-[#F4B752]">

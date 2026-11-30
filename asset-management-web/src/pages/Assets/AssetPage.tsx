@@ -506,22 +506,20 @@ const AssetPage: React.FC = () => {
     <div className="space-y-6 font-sans text-slate-800 dark:text-slate-100">
       
       {/* Header Section */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E6E1D6] pb-5 dark:border-slate-800">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#E6E1D6] pb-4 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
-              Inventaris Aset Perusahaan
-            </h1>
-            <span className="rounded-full bg-[#F4B752] px-2.5 py-0.5 text-xs font-semibold text-slate-900">
-              Buku Inventaris
-            </span>
-          </div>
+          <h1 className="text-xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
+            Inventaris Aset
+          </h1>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Daftar pencatatan dan pengelolaan seluruh aset kantor.
+          </p>
         </div>
         {hasPermission('manage-assets') && (
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-semibold tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/30 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-sm bg-[#1E3A5F] px-4 py-2 text-xs font-semibold tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/30 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
           >
             <Plus size={16} strokeWidth={2.5} />
             <span>Tambah Aset</span>
@@ -531,7 +529,7 @@ const AssetPage: React.FC = () => {
 
       {message && (
         <div
-          className={`flex items-start gap-3 rounded-xl border p-4 text-xs transition-all ${
+          className={`flex items-start gap-3 rounded border p-4 text-xs transition-all ${
             message.isError
               ? 'border-rose-500/30 bg-rose-50/80 text-rose-900 dark:border-rose-500/25 dark:bg-rose-950/30 dark:text-rose-200'
               : 'border-emerald-500/30 bg-emerald-50/80 text-emerald-900 dark:border-emerald-500/25 dark:bg-emerald-950/30 dark:text-emerald-200'
@@ -545,7 +543,7 @@ const AssetPage: React.FC = () => {
       )}
 
       {/* Filter Toolbar */}
-      <div className="rounded-2xl border border-[#E6E1D6] bg-white p-4 dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
+      <div className="rounded border border-[#E6E1D6] bg-white p-4 dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
         <div className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
           <Filter size={13} className="text-[#1E3A5F] dark:text-[#F4B752]" />
           <span>Penyaringan Data</span>
@@ -560,7 +558,7 @@ const AssetPage: React.FC = () => {
               placeholder="Cari kode atau nama aset..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="h-10 w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="h-9 w-full rounded-sm border border-[#E6E1D6] bg-[#FAF7F2]/60 py-1.5 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
 
@@ -568,7 +566,7 @@ const AssetPage: React.FC = () => {
             <select
               value={filters.status}
               onChange={(e) => handleFilterChange('status', e.target.value)}
-              className="h-10 w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 text-xs text-slate-800 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:focus:border-[#F4B752]"
+              className="h-9 w-full rounded-sm border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 text-xs text-slate-800 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:focus:border-[#F4B752]"
             >
               <option value="">Semua Status Operasional</option>
               {assetFilterStatusOptions.map((option) => (
@@ -583,7 +581,7 @@ const AssetPage: React.FC = () => {
             <select
               value={filters.asset_category_id}
               onChange={(e) => handleFilterChange('asset_category_id', e.target.value ? Number(e.target.value) : '')}
-              className="h-10 w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 text-xs text-slate-800 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:focus:border-[#F4B752]"
+              className="h-9 w-full rounded-sm border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 text-xs text-slate-800 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:focus:border-[#F4B752]"
             >
               <option value="">Semua Kategori</option>
               {categories.map((c) => (
@@ -598,7 +596,7 @@ const AssetPage: React.FC = () => {
             <select
               value={filters.asset_location_id}
               onChange={(e) => handleFilterChange('asset_location_id', e.target.value ? Number(e.target.value) : '')}
-              className="h-10 w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 text-xs text-slate-800 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:focus:border-[#F4B752]"
+              className="h-9 w-full rounded-sm border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 text-xs text-slate-800 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:focus:border-[#F4B752]"
             >
               <option value="">Semua Lokasi</option>
               {locations.map((l) => (
@@ -612,7 +610,7 @@ const AssetPage: React.FC = () => {
       </div>
 
       {/* Tabel Inventaris Aset */}
-      <div className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D6] bg-white dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
+      <div className="flex flex-col overflow-hidden rounded border border-[#E6E1D6] bg-white dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
         
         {/* Table Top Toolbar */}
         <div className="flex flex-col justify-between gap-3 border-b border-[#E6E1D6] p-4 sm:flex-row sm:items-center dark:border-slate-800 bg-[#FAF7F2]/40 dark:bg-[#151D2A]/40">
@@ -620,7 +618,7 @@ const AssetPage: React.FC = () => {
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
               Daftar Aset & Valuasi Buku
             </h2>
-            <span className="rounded-md border border-[#E6E1D6] bg-[#FAF7F2] px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300">
+            <span className="rounded-sm border border-[#E6E1D6] bg-[#FAF7F2] px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300">
               {paginationMeta.total} Unit Terdaftar
             </span>
           </div>
@@ -629,7 +627,7 @@ const AssetPage: React.FC = () => {
             <button
               onClick={handleOpenPrintSelector}
               disabled={assets.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:bg-[#FAF7F2] hover:border-[#1E3A5F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:bg-[#FAF7F2] hover:border-[#1E3A5F] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
               title="Buka pemilih aset untuk mencetak lembar stiker QR Code fisik"
             >
               <Printer size={14} className="text-[#1E3A5F] dark:text-[#F4B752]" />
@@ -641,7 +639,7 @@ const AssetPage: React.FC = () => {
                 <button 
                   onClick={handleExportCsv} 
                   disabled={exportLoading.csv}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-all hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-all hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   {exportLoading.csv ? (
                     <div className="h-3 w-3 animate-spin rounded-full border-2 border-slate-400 border-t-slate-800 dark:border-slate-600 dark:border-t-slate-200" />
@@ -653,7 +651,7 @@ const AssetPage: React.FC = () => {
                 <button 
                   onClick={handleExportPdf} 
                   disabled={exportLoading.pdf}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-all hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-all hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   {exportLoading.pdf ? (
                     <div className="h-3 w-3 animate-spin rounded-full border-2 border-slate-400 border-t-slate-800 dark:border-slate-600 dark:border-t-slate-200" />
@@ -676,7 +674,7 @@ const AssetPage: React.FC = () => {
             </div>
           ) : assets.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E6E1D6] bg-[#FAF7F2] text-slate-500 dark:border-slate-800 dark:bg-[#111822] dark:text-slate-400">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-sm border border-[#E6E1D6] bg-[#FAF7F2] text-slate-500 dark:border-slate-800 dark:bg-[#111822] dark:text-slate-400">
                 <Package size={22} />
               </div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
@@ -691,20 +689,20 @@ const AssetPage: React.FC = () => {
               {/* Tampilan Kartu Khusus Layar Mobile (< md) */}
               <div className="md:hidden space-y-3 p-4">
                 {assets.map((asset) => (
-                  <div key={asset.id} className="rounded-xl border border-[#E6E1D6] bg-white p-4 dark:border-slate-800 dark:bg-[#151D2A] shadow-2xs space-y-3">
+                  <div key={asset.id} className="rounded border border-[#E6E1D6] bg-white p-4 dark:border-slate-800 dark:bg-[#151D2A] shadow-2xs space-y-3">
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {asset.image_url ? (
                           <img
                             src={asset.image_url}
                             alt={asset.name}
-                            className="h-10 w-10 shrink-0 rounded-lg border border-[#E6E1D6] object-cover dark:border-slate-700"
+                            className="h-10 w-10 shrink-0 rounded-sm border border-[#E6E1D6] object-cover dark:border-slate-700"
                             onError={(e) => {
                               (e.currentTarget as HTMLElement).style.display = 'none';
                             }}
                           />
                         ) : (
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E6E1D6] bg-[#FAF7F2] text-[#1E3A5F] dark:border-slate-700 dark:bg-[#111822] dark:text-[#F4B752]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-[#E6E1D6] bg-[#FAF7F2] text-[#1E3A5F] dark:border-slate-700 dark:bg-[#111822] dark:text-[#F4B752]">
                             <Package size={18} className="opacity-70" />
                           </div>
                         )}
@@ -712,18 +710,17 @@ const AssetPage: React.FC = () => {
                           <h4 className="text-xs font-bold text-[#2B4C6F] dark:text-[#FAF7F2] truncate">
                             {asset.name}
                           </h4>
-                          <span className="mt-1 inline-block font-mono text-[10px] text-slate-600 dark:text-slate-400 bg-[#FAF7F2] dark:bg-[#111822] px-2 py-0.5 rounded border border-[#E6E1D6] dark:border-slate-800">
+                          <span className="mt-1 inline-block font-mono text-[10px] text-slate-600 dark:text-slate-400 bg-[#FAF7F2] dark:bg-[#111822] px-2 py-0.5 rounded-sm border border-[#E6E1D6] dark:border-slate-800">
                             {asset.asset_code}
                           </span>
                         </div>
                       </div>
-                      <span className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${statusStyleMap[asset.status] || statusStyleMap.tersedia}`}>
-                        <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
+                      <span className={`shrink-0 inline-flex items-center rounded-sm border px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${statusStyleMap[asset.status] || statusStyleMap.tersedia}`}>
                         <span>{statusLabelMap[asset.status] || asset.status}</span>
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400 bg-[#FAF7F2]/70 dark:bg-[#111822]/60 p-3 rounded-xl border border-[#E6E1D6] dark:border-slate-800">
+                    <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400 bg-[#FAF7F2]/70 dark:bg-[#111822]/60 p-3 rounded border border-[#E6E1D6] dark:border-slate-800">
                       <div>
                         <span className="block text-[10px] text-slate-400">Kategori:</span>
                         <span className="font-medium text-slate-700 dark:text-slate-300">{asset.category?.name || '-'}</span>
@@ -747,7 +744,7 @@ const AssetPage: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E6E1D6] dark:border-slate-800">
                       <Link
                         to={`/assets/${asset.id}`}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300"
                       >
                         <Eye size={14} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                         Detail
@@ -758,7 +755,7 @@ const AssetPage: React.FC = () => {
                           type="button"
                           onClick={() => handleOpenSinglePrint(asset)}
                           title="Cetak Stiker Label QR"
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300"
                         >
                           <Printer size={14} className="text-slate-500" />
                           Label
@@ -769,7 +766,7 @@ const AssetPage: React.FC = () => {
                               type="button"
                               onClick={() => handleOpenEdit(asset)}
                               title="Edit Aset"
-                              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300"
                             >
                               <Pencil size={14} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                               Edit
@@ -778,7 +775,7 @@ const AssetPage: React.FC = () => {
                               type="button"
                               onClick={() => handleDelete(asset)}
                               title="Hapus Aset"
-                              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 shadow-2xs hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-800 shadow-2xs hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
                             >
                               <Trash2 size={14} className="text-rose-600 dark:text-rose-400" />
                               Hapus
@@ -853,13 +850,13 @@ const AssetPage: React.FC = () => {
                             <img
                               src={asset.image_url}
                               alt={asset.name}
-                              className="h-10 w-10 shrink-0 rounded-lg border border-[#E6E1D6] object-cover dark:border-slate-700"
+                              className="h-10 w-10 shrink-0 rounded-sm border border-[#E6E1D6] object-cover dark:border-slate-700"
                               onError={(e) => {
                                 (e.currentTarget as HTMLElement).style.display = 'none';
                               }}
                             />
                           ) : (
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E6E1D6] bg-[#FAF7F2] text-[#1E3A5F] dark:border-slate-700 dark:bg-[#111822] dark:text-[#F4B752]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-[#E6E1D6] bg-[#FAF7F2] text-[#1E3A5F] dark:border-slate-700 dark:bg-[#111822] dark:text-[#F4B752]">
                               <Package size={18} className="opacity-70" />
                             </div>
                           )}
@@ -868,7 +865,7 @@ const AssetPage: React.FC = () => {
                               {asset.name}
                             </div>
                             <div className="mt-1 flex items-center gap-2">
-                              <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400 bg-[#FAF7F2] dark:bg-[#111822] px-1.5 py-0.5 rounded border border-[#E6E1D6] dark:border-slate-800">
+                              <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400 bg-[#FAF7F2] dark:bg-[#111822] px-1.5 py-0.5 rounded-sm border border-[#E6E1D6] dark:border-slate-800">
                                 {asset.asset_code}
                               </span>
                               <Link
@@ -890,7 +887,7 @@ const AssetPage: React.FC = () => {
                           <Info size={11} className="text-slate-400" />
                           <span>{asset.location?.name || '-'}</span>
                         </div>
-                        <div className="mt-1.5 inline-flex items-center gap-1.5 rounded border border-[#E6E1D6] bg-[#FAF7F2] px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+                        <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-sm border border-[#E6E1D6] bg-[#FAF7F2] px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
                           <span>{typeLabelMap[asset.type || 'single']}</span>
                           <span className="text-slate-400 dark:text-slate-500">•</span>
                           <span className="font-mono font-semibold">
@@ -899,8 +896,7 @@ const AssetPage: React.FC = () => {
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5">
-                        <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide uppercase ${statusStyleMap[asset.status] || statusStyleMap.tersedia}`}>
-                          <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
+                        <span className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase ${statusStyleMap[asset.status] || statusStyleMap.tersedia}`}>
                           <span>{statusLabelMap[asset.status] || asset.status}</span>
                         </span>
                       </td>
@@ -925,7 +921,7 @@ const AssetPage: React.FC = () => {
                       <td className="px-4 py-3.5 text-center">
                         {asset.qr_code_url ? (
                           <div className="flex flex-col items-center gap-1.5">
-                            <div className="rounded-lg border border-[#E6E1D6] bg-white p-1 dark:border-slate-700 dark:bg-slate-950">
+                            <div className="rounded-sm border border-[#E6E1D6] bg-white p-1 dark:border-slate-700 dark:bg-slate-950">
                               <QRCodeSVG value={asset.uuid ? `${window.location.origin}/public/assets/${asset.uuid}` : (asset.qr_code_url || asset.asset_code)} size={34} />
                             </div>
                             <a
@@ -948,7 +944,7 @@ const AssetPage: React.FC = () => {
                             type="button"
                             onClick={() => handleOpenSinglePrint(asset)}
                             title="Cetak Stiker Label QR"
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1D6] bg-white px-2 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300 dark:hover:bg-slate-800"
+                            className="inline-flex items-center gap-1 rounded-sm border border-[#E6E1D6] bg-white px-2 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300 dark:hover:bg-slate-800"
                           >
                             <Printer size={12} className="text-slate-500" />
                             <span>Label</span>
@@ -959,7 +955,7 @@ const AssetPage: React.FC = () => {
                                 type="button"
                                 onClick={() => handleOpenEdit(asset)}
                                 title="Edit Aset"
-                                className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1D6] bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300 dark:hover:bg-slate-800"
+                                className="inline-flex items-center gap-1 rounded-sm border border-[#E6E1D6] bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300 dark:hover:bg-slate-800"
                               >
                                 <Pencil size={12} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                                 <span>Edit</span>
@@ -968,7 +964,7 @@ const AssetPage: React.FC = () => {
                                 type="button"
                                 onClick={() => handleDelete(asset)}
                                 title="Hapus Aset"
-                                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-800 shadow-2xs transition-colors hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/40"
+                                className="inline-flex items-center gap-1 rounded-sm border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-800 shadow-2xs transition-colors hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/40"
                               >
                                 <Trash2 size={12} className="text-rose-600 dark:text-rose-400" />
                                 <span>Hapus</span>
@@ -993,7 +989,7 @@ const AssetPage: React.FC = () => {
                       <select
                         value={filters.per_page || 10}
                         onChange={(e) => handleFilterChange('per_page', Number(e.target.value))}
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        className="rounded-sm border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                       >
                         <option value={10}>10</option>
                         <option value={25}>25</option>
@@ -1006,7 +1002,7 @@ const AssetPage: React.FC = () => {
                     <button 
                       onClick={() => handlePageChange(paginationMeta.current_page - 1)}
                       disabled={paginationMeta.current_page === 1}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:hover:bg-slate-800"
+                      className="inline-flex items-center gap-1 rounded-sm border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:hover:bg-slate-800"
                     >
                       <ChevronLeft size={14} />
                       <span>Sebelumnya</span>
@@ -1014,7 +1010,7 @@ const AssetPage: React.FC = () => {
                     <button 
                       onClick={() => handlePageChange(paginationMeta.current_page + 1)}
                       disabled={paginationMeta.current_page === paginationMeta.last_page}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:hover:bg-slate-800"
+                      className="inline-flex items-center gap-1 rounded-sm border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:hover:bg-slate-800"
                     >
                       <span>Berikutnya</span>
                       <ChevronRight size={14} />
@@ -1032,8 +1028,8 @@ const AssetPage: React.FC = () => {
       <Modal
         open={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
-        title="Registrasi Aset Inventaris"
-        description="Lengkapi parameter data aset, penetapan kategori, alokasi penempatan fisik, dan kalkulasi nilai depresiasi."
+        title="Tambah Aset"
+        description="Masukkan rincian data aset baru, kategori, lokasi, dan nilai perolehan."
         maxWidthClassName="max-w-5xl"
       >
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -1347,8 +1343,8 @@ const AssetPage: React.FC = () => {
       <Modal
         open={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
-        title="Ubah Data Aset Inventaris"
-        description="Perbarui informasi teknis, penempatan, klasifikasi, dan valuasi aset terpilih."
+        title="Ubah Data Aset"
+        description="Perbarui informasi aset, status, atau nilai buku."
         maxWidthClassName="max-w-3xl"
       >
         <form onSubmit={handleUpdate} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

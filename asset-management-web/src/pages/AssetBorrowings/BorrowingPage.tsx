@@ -4,7 +4,7 @@ import { assetBorrowingService } from '../../services/asset-borrowing.service';
 import { assetService } from '../../services/asset.service';
 import type { AssetBorrowing } from '../../types/asset-borrowing';
 import type { Asset } from '../../types/asset';
-import { Plus, Handshake, CheckCircle2, AlertCircle, ArrowLeftRight, Clock3 } from 'lucide-react';
+import { Plus, Handshake, CheckCircle2, AlertCircle, ArrowLeftRight } from 'lucide-react';
 import Modal from '../../components/ui/Modal';
 import { useToast } from '../../components/Feedback/ToastContext';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
@@ -163,28 +163,23 @@ const BorrowingPage: React.FC = () => {
     <div className="space-y-6 font-sans text-slate-800 dark:text-slate-100">
       
       {/* Header Section */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E6E1D6] pb-5 dark:border-slate-800">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#E6E1D6] pb-4 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
-              Sirkulasi & Peminjaman Aset
-            </h1>
-            <span className="rounded-full bg-[#F4B752] px-2.5 py-0.5 text-xs font-semibold text-slate-900">
-              Sirkulasi Aktif
-            </span>
-          </div>
+          <h1 className="text-xl font-bold tracking-tight text-[#2B4C6F] dark:text-[#FAF7F2]">
+            Peminjaman Aset
+          </h1>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Pusat monitoring peminjaman dinas, penanggung jawab operasional, dan pengembalian unit inventaris.
+            Pencatatan peminjaman dan pengembalian unit aset inventaris.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setIsCreateModalOpen(true)}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-semibold tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/30 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
+          className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-semibold tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/30 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
         >
           <Plus size={16} strokeWidth={2.5} />
-          <span>+ Peminjaman Baru</span>
+          <span>Peminjaman Baru</span>
         </button>
       </div>
 
@@ -204,21 +199,17 @@ const BorrowingPage: React.FC = () => {
       )}
 
       {/* Tabel Log Transaksi Peminjaman */}
-      <div className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E1D6] bg-white dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
+      <div className="flex flex-col overflow-hidden rounded-xl border border-[#E6E1D6] bg-white dark:border-slate-800 dark:bg-[#1A2433] shadow-xs">
         
         {/* Table Top Toolbar */}
         <div className="flex items-center justify-between border-b border-[#E6E1D6] p-4 dark:border-slate-800 bg-[#FAF7F2]/40 dark:bg-[#151D2A]/40">
           <div className="flex items-center gap-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
-              Riwayat Sirkulasi Unit
+              Daftar Peminjaman Aset
             </h2>
             <span className="rounded-md border border-[#E6E1D6] bg-[#FAF7F2] px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-300">
               {borrowings.length} Transaksi
             </span>
-          </div>
-          <div className="flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-            <Clock3 size={13} className="text-[#1E3A5F] dark:text-[#F4B752]" />
-            <span>Pencatatan Terpadu</span>
           </div>
         </div>
 
@@ -231,7 +222,7 @@ const BorrowingPage: React.FC = () => {
             </div>
           ) : borrowings.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E6E1D6] bg-[#FAF7F2] text-slate-500 dark:border-slate-800 dark:bg-[#111822] dark:text-slate-400">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6E1D6] bg-[#FAF7F2] text-slate-500 dark:border-slate-800 dark:bg-[#111822] dark:text-slate-400">
                 <Handshake size={22} />
               </div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-[#FAF7F2]">
@@ -256,12 +247,11 @@ const BorrowingPage: React.FC = () => {
                           {b.asset?.asset_code}
                         </span>
                       </div>
-                      <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${
+                      <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${
                         b.returned_at 
                           ? 'border-emerald-800/20 bg-emerald-50/80 text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-950/40 dark:text-emerald-300' 
                           : 'border-amber-800/20 bg-amber-50/80 text-amber-800 dark:border-amber-500/20 dark:bg-amber-950/40 dark:text-amber-300'
                       }`}>
-                        <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
                         <span>{b.returned_at ? 'Dikembalikan' : 'Dipinjam'}</span>
                       </span>
                     </div>
@@ -287,7 +277,7 @@ const BorrowingPage: React.FC = () => {
                         <button 
                           onClick={() => handleInitiateReturn(b)}
                           disabled={actionLoadingId === b.id}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E6E1D6] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-[#111822] dark:text-slate-200"
                         >
                           <ArrowLeftRight size={14} className="text-[#1E3A5F] dark:text-[#F4B752]" />
                           <span>Tutup & Kembalikan</span>
@@ -311,8 +301,8 @@ const BorrowingPage: React.FC = () => {
                     <th className="px-5 py-3">Nama Peminjam</th>
                     <th className="px-5 py-3 whitespace-nowrap">Waktu Pinjam</th>
                     <th className="px-5 py-3 whitespace-nowrap">Rencana Pengembalian</th>
-                    <th className="px-5 py-3 whitespace-nowrap">Status Siklus</th>
-                    <th className="px-5 py-3 text-center whitespace-nowrap">Tindakan</th>
+                    <th className="px-5 py-3 whitespace-nowrap">Status</th>
+                    <th className="px-5 py-3 text-center whitespace-nowrap">Aksi</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EFECE6] dark:divide-slate-800/80">
@@ -341,13 +331,12 @@ const BorrowingPage: React.FC = () => {
                         {b.expected_return_at}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap">
-                        <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide uppercase ${
+                        <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase ${
                           b.returned_at 
                             ? 'border-emerald-800/20 bg-emerald-50/80 text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-950/40 dark:text-emerald-300' 
                             : 'border-amber-800/20 bg-amber-50/80 text-amber-800 dark:border-amber-500/20 dark:bg-amber-950/40 dark:text-amber-300'
                         }`}>
-                          <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
-                          <span>{b.returned_at ? 'Dikembalikan' : 'Sedang Dipinjam'}</span>
+                          <span>{b.returned_at ? 'Dikembalikan' : 'Dipinjam'}</span>
                         </span>
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap text-center">
@@ -385,12 +374,12 @@ const BorrowingPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal Form Registrasi Peminjaman */}
+      {/* Modal Form Peminjaman Baru */}
       <Modal
         open={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
-        title="Form Registrasi Peminjaman"
-        description="Pilih aset tersedia dan tetapkan peminjam serta batas waktu pengembalian."
+        title="Peminjaman Baru"
+        description="Pilih aset yang tersedia serta tentukan nama peminjam dan batas waktu pengembalian."
         maxWidthClassName="max-w-3xl"
       >
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -403,9 +392,9 @@ const BorrowingPage: React.FC = () => {
               value={assetSearch}
               onChange={(e) => setAssetSearch(e.target.value)}
               placeholder="Cari berdasarkan nama aset, kode inventaris, atau kategori..."
-              className="mb-2.5 w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="mb-2.5 w-full rounded-lg border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
-            <div className="max-h-48 overflow-y-auto rounded-xl border border-[#E6E1D6] bg-white p-2 dark:border-slate-700 dark:bg-[#111822]">
+            <div className="max-h-48 overflow-y-auto rounded-lg border border-[#E6E1D6] bg-white p-2 dark:border-slate-700 dark:bg-[#111822]">
               {filteredAvailableAssets.length === 0 ? (
                 <div className="px-3 py-3 text-xs text-slate-400">Tidak ada aset tersedia yang sesuai pencarian.</div>
               ) : (
@@ -449,7 +438,7 @@ const BorrowingPage: React.FC = () => {
               onChange={(e) => setBorrowerName(e.target.value)}
               required
               placeholder="Contoh: Budi Santoso (Divisi Operasional)"
-              className="w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full rounded-lg border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
           <div>
@@ -461,7 +450,7 @@ const BorrowingPage: React.FC = () => {
               value={expectedReturnAt}
               onChange={(e) => setExpectedReturnAt(e.target.value)}
               required
-              className="w-full rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full rounded-lg border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
           <div className="sm:col-span-2">
@@ -473,21 +462,21 @@ const BorrowingPage: React.FC = () => {
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Jelaskan kebutuhan operasional dan kondisi unit saat diserahkan..."
               rows={3}
-              className="w-full resize-none rounded-xl border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
+              className="w-full resize-none rounded-lg border border-[#E6E1D6] bg-[#FAF7F2]/60 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-[#1E3A5F] focus:bg-white focus:ring-2 focus:ring-[#1E3A5F]/20 dark:border-slate-700 dark:bg-[#111822] dark:text-slate-100 dark:focus:border-[#F4B752]"
             />
           </div>
           <div className="flex items-center justify-end gap-3 pt-3 sm:col-span-2 border-t border-[#E6E1D6] dark:border-slate-800">
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="rounded-xl border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors min-h-[44px]"
+              className="rounded-lg border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-[#FAF7F2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors min-h-[40px]"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={submitLoading}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 focus:ring-2 focus:ring-[#1E3A5F]/30 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#1E3A5F] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xs transition-all hover:bg-[#162D4A] active:scale-95 focus:ring-2 focus:ring-[#1E3A5F]/30 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#1E3A5F] dark:hover:bg-[#25456f]"
             >
               {submitLoading ? (
                 <>
